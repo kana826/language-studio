@@ -1,11 +1,11 @@
-Language Studio PWA prototype (v5.2 based)
+Language Studio cloud-sync package (v5.2 based)
 
-Files:
-- index.html: study app
-- manifest.webmanifest: home-screen app metadata
-- sw.js: basic offline cache
-- icons/: PWA icons
+Upload the CONTENTS of language_studio_pwa/ to the root of your existing GitHub Pages repository, replacing the previous files. Keep the icons folder.
 
-To install on iPhone, this must be hosted on an HTTPS website. Once hosted, open the URL in Safari and use Share > Add to Home Screen.
+The package includes Supabase sign-up/sign-in/sign-out and sync. The configured Supabase URL and publishable key are included in index.html. Do not add or share a Supabase secret/service-role key.
 
-The vocabulary and study data still use browser localStorage in this prototype. Cloud sync between PC and iPhone is not yet enabled. Export JSON from your current legacy version before migration, and import the JSON into this hosted copy after deployment. Do not assume localStorage automatically moves between versions or devices.
+On each device, sign in with the same account and tap Sync now if needed. Local vocabulary and cloud vocabulary are merged by language + word/phrase. Study progress and excluded state are merged; same-day study-minute values use the larger value to avoid duplicate accumulation. JSON backup/restore remains available.
+
+Your existing Supabase table and row-level security (RLS) policies for public.language_studio_data must already be set up. Confirm that access is restricted to the authenticated user's own user_id.
+
+If deployment looks stale, close/reopen the app or refresh the GitHub Pages site. Export a JSON backup from the current app before replacing files.
